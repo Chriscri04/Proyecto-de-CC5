@@ -43,3 +43,17 @@ h1 {
     transform: translateY(-5px);
     box-shadow: 0 10px 20px rgba(0, 0, 0, 0.2);
 }
+
+.mi-nombre{
+    font-weight: bold;
+    color: #0dcaf0;
+    text-shadow: 0 0 15px rgba(13, 202, 240, 0.5);
+    display: inline-block;
+    animation: flotar 3s ease-in-out infinite;
+}
+
+@keyframes flotar{
+    60%{
+        transform: translateX(-20px);
+    }
+}
