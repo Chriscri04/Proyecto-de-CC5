@@ -1,0 +1,11 @@
+body{
+    background-color: white !important;
+}
+
+.nav-link{
+    transition: color 0.3s ease;
+}
+.nav-link:hover {
+    color: #0dcaf0 !important;
+    text-decoration: underline;
+}
