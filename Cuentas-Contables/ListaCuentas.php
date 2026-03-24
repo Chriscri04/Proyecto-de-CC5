@@ -1,0 +1,67 @@
+<html>
+    <head>
+        <title>Lista de Cuentas Contables</title>
+
+        <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    
+        <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+        <link rel="stylesheet" href="CC.css?v=1.1">
+</head>
+<body class="bg-light fs-5">
+    <h1 class="text-center mt-4">Lista de Cuentas Contables</h1>
+
+<?php
+
+$link = mysqli_connect("localhost", "root", "", "CONTABILIDAD");
+
+$query = "SELECT * FROM CuentasContables order by NumCuenta";
+
+$result = mysqli_query($link,$query) or die("Error en la consulta: " . mysqli_error($link));
+
+$numero_cuenta="";
+$nombre_cuenta="";
+$tipo_cuenta="";
+
+echo "<table class='table table-hover table-striped mb-0'>\n";
+echo "\t<tr>\n";
+echo "\t\t<td><b>Numero de Cuenta</b></td>\n";
+echo "\t\t<td><b>Nombre de Cuenta</b></td>\n";
+echo "\t\t<td><b>Tipo de Cuenta</b></td>\n";
+echo "\t</tr>\n";
+
+while ($line = mysqli_fetch_array($result, MYSQLI_ASSOC)) {
+
+    $tipo = $line["Tipo"];
+    $nTipo = "";
+
+    if($tipo == "A"){
+        $nTipo = "Activo";
+    }
+    else if($tipo == "P"){
+        $nTipo = "Pasivo";
+    }
+    else if($tipo == "C"){
+        $nTipo = "Capital";
+    }
+    else if($tipo == "I"){
+        $nTipo = "Ingreso";
+    }
+    else if($tipo == "G"){
+        $nTipo = "Gasto";
+    }
+
+    echo "\t<tr>\n";
+    echo "\t\t<td>" . $line["NumCuenta"] . "</td>\n";
+    echo "\t\t<td>" . $line["NombreCuenta"] . "</td>\n";
+    echo "\t\t<td>" . $line["Tipo"] . "</td>\n";
+    echo "\t</tr>\n";
+}
+echo "</table>\n";
+
+mysqli_close($link);
+
+?>
+
+</body>
+</html>
