@@ -54,7 +54,7 @@ while ($line = mysqli_fetch_array($result, MYSQLI_ASSOC)) {
     echo "\t<tr>\n";
     echo "\t\t<td>" . $line["NumCuenta"] . "</td>\n";
     echo "\t\t<td>" . $line["NombreCuenta"] . "</td>\n";
-    echo "\t\t<td>" . $line["Tipo"] . "</td>\n";
+    echo "\t\t<td>" . $nTipo . "</td>\n";
     echo "\t</tr>\n";
 }
 echo "</table>\n";
@@ -62,6 +62,8 @@ echo "</table>\n";
 mysqli_close($link);
 
 ?>
-
-</body>
+        <center>
+            <br><a  class="btn btn-primary btn-lg px-3 py-3 rounded-pill shadow-sm"href="../Cuentas-Contables/Cuentas-Contables.html">Volver al menú principal</a>
+        </center>
+    </body>
 </html>
