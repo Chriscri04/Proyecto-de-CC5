@@ -35,18 +35,18 @@
     <div class="container mt-5 pt-5">
         <div class="card shadow p-4">
             <h4>Agregue su Cuenta Contable</h4>
-            <form>
+            <form action="../Cuentas-Contables/Cuenta-Ingresadas.php" method="post">
                 <div class="mb-3">
                     <b>Numero de Cuenta: </b>
-                    <input type="text" class="form-control" placeholder="Ingrese el número de cuenta">
+                    <input type="text" class="form-control" name="numero_cuenta" placeholder="Ingrese el número de cuenta">
                 </div>
                 <div class="mb-3">
                     <b>Nombre de la Cuenta: </b>
-                    <input type="text" class="form-control" placeholder="Ingrese el nombre de la cuenta">
+                    <input type="text" class="form-control" name="nombre_cuenta" placeholder="Ingrese el nombre de la cuenta">
                 </div>
                 <div class="mb-3">
                     <b>Tipo de Cuenta:</b>
-                    <select name="TipoSeleccion" id="tipoCuenta" class="form-select">
+                    <select name="tipo_cuenta" id="tipoCuenta" class="form-select">
                         <option value="" disabled selected>Seleccione el tipo de cuenta</option>
                         <option value="A">Activo</option>
                         <option value="P">Pasivo</option>
@@ -55,8 +55,8 @@
                         <option value="G">Gastos</option>
                     </select>
                 </div>
+                <input type="submit" class="btn btn-primary btn-lg w-100 rounded-pill shadow-sm" value="Enviar ✅">
             </form>
-            <button type="submit" class="btn btn-primary btn-lg w-100 rounded-pill shadow-sm">Enviar ✅</button>
         </div>
 
         <div class="container mt-4 pt-4">
