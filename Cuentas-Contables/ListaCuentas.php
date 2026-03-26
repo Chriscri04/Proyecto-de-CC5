@@ -9,7 +9,7 @@
         <link rel="stylesheet" href="CC.css?v=1.1">
 </head>
 <body class="bg-light fs-5">
-    <h1 class="text-center mt-4">Lista de Cuentas Contables</h1>
+    <h1 class="text-center mt-4">Lista de Cuentas Contables</h1><br>
 
 <?php
 
@@ -32,6 +32,8 @@ echo "\t</tr>\n";
 
 while ($line = mysqli_fetch_array($result, MYSQLI_ASSOC)) {
 
+    $numero_cuenta = $line["NumCuenta"];
+    $nombre_cuenta = $line["NombreCuenta"];
     $tipo = $line["Tipo"];
     $nTipo = "";
 
@@ -55,6 +57,8 @@ while ($line = mysqli_fetch_array($result, MYSQLI_ASSOC)) {
     echo "\t\t<td>" . $line["NumCuenta"] . "</td>\n";
     echo "\t\t<td>" . $line["NombreCuenta"] . "</td>\n";
     echo "\t\t<td>" . $nTipo . "</td>\n";
+    echo "\t\t<td><a href=EliminarCuenta.php?NumCuenta=$numero_cuenta><i class='fa-solid fa-trash text-secondary mb-3 mt-2'></i></a></td>\n";
+    echo "\t\t<td><a href=ModificarForma.php?NumCuenta=$numero_cuenta&NombreCuenta=$nombre_cuenta&Tipo=$tipo&><i class='fa-solid fa-pen-to-square text-secondary mb-3 mt-2'></i></a></td>\n";
     echo "\t</tr>\n";
 }
 echo "</table>\n";
@@ -63,7 +67,7 @@ mysqli_close($link);
 
 ?>
         <center>
-            <br><a  class="btn btn-primary btn-lg px-3 py-3 rounded-pill shadow-sm"href="../Cuentas-Contables/Cuentas-Contables.html">Volver al menú principal</a>
+            <br><a class="btn btn-primary btn-lg px-3 py-3 rounded-pill shadow-sm"href="../Cuentas-Contables/Cuentas-Contables.html">Volver al menú principal</a>
         </center>
     </body>
 </html>
