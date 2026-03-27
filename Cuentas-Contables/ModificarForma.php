@@ -45,7 +45,9 @@ echo '</div>';
     
         </form>
         <center>
-            <a href="ListaCuentas.php" class="btn btn-outline-secondary btn-lg w-50 rounded-pill shadow-sm">Volver a la lista 📋</a>
+            <div class ="container mt-4 pt-4">
+                <a href="ListaCuentas.php" class="btn btn-outline-secondary btn-lg w-100 rounded-pill shadow-sm">Volver a la lista 📋</a>
+            </div>
         </center>
     </body>
 </html>

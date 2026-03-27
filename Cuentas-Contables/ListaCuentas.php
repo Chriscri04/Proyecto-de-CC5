@@ -13,7 +13,7 @@
 
 <?php
 
-$link = mysqli_connect("localhost", "root", "", "CONTABILIDAD");
+$link = mysqli_connect("localhost", "root", "", "CONTABILIDAD") or die("Error al conectar a la base de datos: " . mysqli_error($link));
 
 $query = "SELECT * FROM CuentasContables order by NumCuenta";
 
@@ -23,7 +23,7 @@ $numero_cuenta="";
 $nombre_cuenta="";
 $tipo_cuenta="";
 
-echo "<table class='table table-hover table-striped mb-0'>\n";
+echo "<table class='table table-hover table-striped table-secondary table-bordered mb-0'>\n";
 echo "\t<tr>\n";
 echo "\t\t<td><b>Numero de Cuenta</b></td>\n";
 echo "\t\t<td><b>Nombre de Cuenta</b></td>\n";
@@ -67,7 +67,7 @@ mysqli_close($link);
 
 ?>
         <center>
-            <br><a class="btn btn-primary btn-lg px-3 py-3 rounded-pill shadow-sm"href="../Cuentas-Contables/Cuentas-Contables.html">Volver al menú principal</a>
+            <br><a class="btn btn-outline-primary btn-lg px-3 py-3 rounded-pill shadow-sm"href="../Cuentas-Contables/Cuentas-Contables.html">Volver al menú principal</a>
         </center>
     </body>
 </html>
