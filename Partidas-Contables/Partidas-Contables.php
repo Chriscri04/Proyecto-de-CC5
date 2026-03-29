@@ -37,14 +37,14 @@
     <div class="container mt-5 pt-5">
         <div class="card shadow p-4">
             <h4>Agregue su Partida Contable</h4>
-            <form action="#">
+            <form action="Partida-Ingresada.php" method="POST">
                 <div class="mb-3">
                     <b>Numero de Partida:</b>
-                    <input type="text" class="form-control" placeholder="Ingrese el número de partida">
+                    <input type="text" name="numero_partida" class="form-control" placeholder="Ingrese el número de partida">
                 </div>
                 <div class="mb-3">
                     <b>Fecha de ingreso:</b>
-                    <input type="date" class="form-control">
+                    <input type="date" name="fecha_ingreso" class="form-control">
                 </div>
                 <div class="mb-3">
                     <b>Descripcion:</b>
@@ -52,7 +52,7 @@
                         <span class="input-group-text bg-light text-secondary">
                             <i class="fa-solid fa-pen-to-square"></i>
                         </span>
-                        <input type="text" class="form-control" placeholder="Ingrese una breve descripción de la partida" maxlength="100">
+                        <input type="text" name="descripcion" class="form-control" placeholder="Ingrese una breve descripción de la partida" maxlength="100">
                     </div>
                 </div>
                 <div class="mb-3">
@@ -82,7 +82,7 @@
                                         $result = mysqli_query($link, $query);
 
                                         echo '<td>';
-                                        echo '<select name="tipo_cuenta" class="form-select">';
+                                        echo '<select name="num_cuenta[]" class="form-select">';
                                         echo '<option value="" disabled selected>Seleccione una cuenta</option>';
                                         while ($line = mysqli_fetch_array($result, MYSQLI_ASSOC)) {
                                             $num_cuenta = $line["NumCuenta"];
@@ -91,8 +91,8 @@
                                         }
                                         echo '</select>';
                                         echo '</td>';
-                                        echo '<td><input type="number" class="form-control" placeholder="0.00" step="0.01"></td>';  
-                                        echo '<td><input type="number" class="form-control" placeholder="0.00" step="0.01"></td>';
+                                        echo '<td><input type="number" name="debe[]" class="form-control" placeholder="0.00" step="0.01"></td>';  
+                                        echo '<td><input type="number" name="haber[]" class="form-control" placeholder="0.00" step="0.01"></td>';
                                         echo '<td><button type="button" class="btn btn-outline-danger btn-sm" onclick="this.closest(\'tr\').remove()"><i class="fa-solid fa-trash"></i></button></td>';
 
                                     ?>
@@ -105,7 +105,7 @@
             </form>
         </div>
         <div class="container mt-4 pt-4">
-            <a class="btn btn-secondary btn-lg w-100 rounded-pill shadow-sm" href="#">Visualizar las tablas 📋</a>
+            <a class="btn btn-secondary btn-lg w-100 rounded-pill shadow-sm" href="ListaPartidas.php">Visualizar las tablas 📋</a>
         </div>
     </div>
     <script src="AgregarFila.js"></script>

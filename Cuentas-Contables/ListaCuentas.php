@@ -11,6 +11,9 @@
 <body class="bg-light fs-5">
     <h1 class="text-center mt-4">Lista de Cuentas Contables</h1><br>
 
+    <div class = "container mt-4">
+        <div class="card shadow">
+            <div class="card-body p-0">
 <?php
 
 $link = mysqli_connect("localhost", "root", "", "CONTABILIDAD") or die("Error al conectar a la base de datos: " . mysqli_error($link));
@@ -24,7 +27,7 @@ $nombre_cuenta="";
 $tipo_cuenta="";
 
 echo "<table class='table table-hover table-striped table-secondary table-bordered mb-0'>\n";
-echo "\t<tr>\n";
+echo "\t<tr class='table-dark'>\n";
 echo "\t\t<td><b>Numero de Cuenta</b></td>\n";
 echo "\t\t<td><b>Nombre de Cuenta</b></td>\n";
 echo "\t\t<td><b>Tipo de Cuenta</b></td>\n";
@@ -52,13 +55,13 @@ while ($line = mysqli_fetch_array($result, MYSQLI_ASSOC)) {
     else if($tipo == "G"){
         $nTipo = "Gasto";
     }
-
+    
     echo "\t<tr>\n";
     echo "\t\t<td>" . $line["NumCuenta"] . "</td>\n";
     echo "\t\t<td>" . $line["NombreCuenta"] . "</td>\n";
     echo "\t\t<td>" . $nTipo . "</td>\n";
-    echo "\t\t<td><a href=EliminarCuenta.php?NumCuenta=$numero_cuenta><i class='fa-solid fa-trash text-secondary mb-3 mt-2'></i></a></td>\n";
-    echo "\t\t<td><a href=ModificarForma.php?NumCuenta=$numero_cuenta&NombreCuenta=$nombre_cuenta&Tipo=$tipo&><i class='fa-solid fa-pen-to-square text-secondary mb-3 mt-2'></i></a></td>\n";
+    echo "\t\t<td><a href=EliminarCuenta.php?NumCuenta=$numero_cuenta><i class='fa-solid fa-trash text-danger mb-3 mt-2'></i></a></td>\n";
+    echo "\t\t<td><a href=ModificarForma.php?NumCuenta=$numero_cuenta&NombreCuenta=$nombre_cuenta&Tipo=$tipo&><i class='fa-solid fa-pen-to-square text-warning mb-3 mt-2'></i></a></td>\n";
     echo "\t</tr>\n";
 }
 echo "</table>\n";
@@ -66,6 +69,8 @@ echo "</table>\n";
 mysqli_close($link);
 
 ?>
+            </div>
+        </div>
         <center>
             <br><a class="btn btn-outline-primary btn-lg px-3 py-3 rounded-pill shadow-sm"href="../Cuentas-Contables/Cuentas-Contables.html">Volver al menú principal</a>
         </center>

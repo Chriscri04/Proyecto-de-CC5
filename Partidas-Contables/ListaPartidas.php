@@ -1,0 +1,95 @@
+<html>
+    <head>
+        <title>Lista Partidas</title>
+
+        <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+
+        <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+    </head>
+    <body class="bg-light fs-5">
+
+        <h1 class="text-center my-4">Lista de Partidas Contables</h1><br>
+
+        <div class="container mt-4">
+            <div class="card shadow">
+                <div class="card-body p-0">
+
+        <?php
+
+        $link = mysqli_connect("localhost", "root", "", "CONTABILIDAD") or die("Error al conectar a la base de datos: " . mysqli_error($link));
+
+        $query = "SELECT rc.NumPartida, rc.NumCuenta, rc.DebeHaber, rc.Valor, pc.Fecha, pc.Descripcion, cc.NombreCuenta
+        FROM RegistrosContables rc, PartidasContables pc, CuentasContables cc
+        WHERE rc.NumPartida = pc.NumPartida AND rc.NumCuenta = cc.NumCuenta
+        ORDER BY rc.NumPartida";
+
+        $result = mysqli_query($link,$query) or die("Error en la consulta: " . mysqli_error($link));
+
+        $numero_partida="";
+        $nombre_cuenta="";
+        $num_cuenta="";
+        $debe="";
+        $haber="";
+        $valor="";
+        $fecha="";
+        $descripcion="";
+
+        echo "<table class='table table-hover table-striped table-secondary table-bordered mb-0'>\n";
+        echo "\t<tr>\n";
+        echo "\t\t<td><b>Numero de Partida</b></td>\n";
+        echo "\t\t<td><b>Numero de Cuenta</b></td>\n";
+        echo "\t\t<td><b>Nombre de Cuenta</b></td>\n";
+        echo "\t\t<td><b>DebeHaber</b></td>\n";
+        echo "\t\t<td><b>Valor</b></td>\n";
+        echo "\t</tr>\n";
+
+        $partida_actual = "";
+
+        while ($line = mysqli_fetch_array($result, MYSQLI_ASSOC)) {
+            $numero_partida = $line["NumPartida"];
+            $num_cuenta = $line["NumCuenta"];
+            $nombre_cuenta = $line["NombreCuenta"];
+            $valor = $line["Valor"];
+            $fecha = $line["Fecha"];
+            $descripcion = $line["Descripcion"];
+            $db = "";
+            if ($line["DebeHaber"] == "D"){
+                $db = "Debe";
+            }
+            else if ($line["DebeHaber"] == "H"){
+                $db = "Haber";
+            }
+
+            if ($line["NumPartida"] != $partida_actual){
+                $partida_actual = $line["NumPartida"];
+                echo "\t<tr class='table-dark'>\n";
+                echo "\t\t<td colspan='5'><b> Numero de Partida " . $line["NumPartida"] . " - Fecha: " . $line["Fecha"] . " - Descripción: " . $line["Descripcion"] . "</b></td>\n";
+                echo "\t\t<td><a href=EliminarPartida.php?NumPartida=$numero_partida><i class='fa-solid fa-trash text-danger mb-3 mt-2 '></i></a></td>\n";
+                echo "\t</tr>\n";
+            }
+
+            echo "\t<tr>\n";
+            echo "\t\t<td>" . $line["NumPartida"] . "</td>\n";
+            echo "\t\t<td>" . $line["NumCuenta"] . "</td>\n";
+            echo "\t\t<td>" . $line["NombreCuenta"] . "</td>\n";
+            echo "\t\t<td>" . $db . "</td>\n";
+            echo "\t\t<td step='0.01'>" . $line["Valor"] . "</td>\n";
+            echo "\t</tr>\n";
+        }
+
+        echo "</table>\n";
+
+        mysqli_close($link);
+
+        ?>
+
+                </div>
+            </div>
+
+            <div class="text-center mt-4">
+                <br><a class="btn btn-outline-primary btn-lg px-3 py-3 rounded-pill shadow-sm" href="Partidas-Contables.php">Volver al menu principal</a>
+            </div>
+        </div>
+    </body>
+</html>
