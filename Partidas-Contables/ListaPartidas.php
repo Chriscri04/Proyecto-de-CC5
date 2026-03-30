@@ -72,7 +72,7 @@
         echo "\t\t<td><b>Numero de Cuenta</b></td>\n";
         echo "\t\t<td><b>Nombre de Cuenta</b></td>\n";
         echo "\t\t<td><b>DebeHaber</b></td>\n";
-        echo "\t\t<td><b>Valor</b></td>\n";
+        echo "\t\t<td><b>Valor (Q)</b></td>\n";
         echo "\t</tr>\n";
 
         $partida_actual = "";
@@ -95,7 +95,11 @@
             if ($line["NumPartida"] != $partida_actual){
                 $partida_actual = $line["NumPartida"];
                 echo "\t<tr class='table-dark'>\n";
-                echo "\t\t<td colspan='5'><b> Numero de Partida " . $line["NumPartida"] . " - Fecha: " . $line["Fecha"] . " - Descripción: " . $line["Descripcion"] . "</b></td>\n";
+                echo "\t\t<td colspan='5'>";
+                echo "<b><i class='fa-solid fa-file-invoice me-2'></i>Numero de Partida " . $line["NumPartida"] . "</b><br>";
+                echo "<i class='fa-solid fa-calendar me-2'></i>Fecha: " . $line["Fecha"] . "<br>";
+                echo "<i class='fa-solid fa-pen-to-square me-2'></i>Descripción: " . $line["Descripcion"];
+                echo "</td>\n";
                 $descripcion_buena = urlencode($line["Descripcion"]);
                 echo "\t\t<td><a href=EliminarPartida.php?NumPartida=$numero_partida><i class='fa-solid fa-trash text-danger mb-3 mt-2 '></i></a></td>\n";
                 echo "\t\t<td><a href='ModificarFormaPartidas.php?NumPartida=$numero_partida&Fecha=$fecha&Descripcion=$descripcion_buena&NumCuenta=$num_cuenta&Valor=$valor'><i class='fa-solid fa-pen-to-square text-warning mb-3 mt-2 '></i></a></td>\n";
@@ -107,7 +111,7 @@
             echo "\t\t<td>" . $line["NumCuenta"] . "</td>\n";
             echo "\t\t<td>" . $line["NombreCuenta"] . "</td>\n";
             echo "\t\t<td>" . $db . "</td>\n";
-            echo "\t\t<td step='0.01'>" . $line["Valor"] . "</td>\n";
+            echo "\t\t<td step='0.01'>" . number_format($line["Valor"], 2) . "</td>\n";
             echo "\t</tr>\n";
         }
 
