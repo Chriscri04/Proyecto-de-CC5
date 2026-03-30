@@ -11,17 +11,48 @@
 
         <h1 class="text-center my-4">Lista de Partidas Contables</h1><br>
 
+          <div class="container mb-4">
+            <form method="GET" action="ListaPartidas.php">
+                <div class="row g-2">
+                    <div class="col-md-4">
+                        <input type="number" name="filtro_partida" class="form-control" placeholder="Numero de partida">
+                    </div>
+                    <div class="col-md-4">
+                        <input type="date" name="filtro_fecha" class="form-control">
+                    </div>
+                    <div class="col-md-2">
+                        <button type="submit" class="btn btn-primary w-100">Filtrar</button>
+                    </div>
+                    <div class="col-md-2">
+                        <a href="ListaPartidas.php" class="btn btn-secondary w-100">Limpiar</a>
+                    </div>
+                </div>
+            </form>
+        </div>
+
         <div class="container mt-4">
             <div class="card shadow">
                 <div class="card-body p-0">
 
         <?php
 
+        $filtro_partida = $_GET["filtro_partida"] ?? '';
+        $filtro_fecha = $_GET["filtro_fecha"] ?? '';
+
+        $filtraso = "";
+        if ($filtro_partida !== '') {
+            $filtraso = "AND rc.NumPartida = '$filtro_partida'";
+        } elseif ($filtro_fecha !== '') {
+            $filtraso = "AND pc.Fecha = '$filtro_fecha'";
+        }
+
+ 
+
         $link = mysqli_connect("localhost", "root", "", "CONTABILIDAD") or die("Error al conectar a la base de datos: " . mysqli_error($link));
 
         $query = "SELECT rc.NumPartida, rc.NumCuenta, rc.DebeHaber, rc.Valor, pc.Fecha, pc.Descripcion, cc.NombreCuenta
         FROM RegistrosContables rc, PartidasContables pc, CuentasContables cc
-        WHERE rc.NumPartida = pc.NumPartida AND rc.NumCuenta = cc.NumCuenta
+        WHERE rc.NumPartida = pc.NumPartida AND rc.NumCuenta = cc.NumCuenta $filtraso
         ORDER BY rc.NumPartida";
 
         $result = mysqli_query($link,$query) or die("Error en la consulta: " . mysqli_error($link));
@@ -65,7 +96,9 @@
                 $partida_actual = $line["NumPartida"];
                 echo "\t<tr class='table-dark'>\n";
                 echo "\t\t<td colspan='5'><b> Numero de Partida " . $line["NumPartida"] . " - Fecha: " . $line["Fecha"] . " - Descripción: " . $line["Descripcion"] . "</b></td>\n";
+                $descripcion_buena = urlencode($line["Descripcion"]);
                 echo "\t\t<td><a href=EliminarPartida.php?NumPartida=$numero_partida><i class='fa-solid fa-trash text-danger mb-3 mt-2 '></i></a></td>\n";
+                echo "\t\t<td><a href='ModificarFormaPartidas.php?NumPartida=$numero_partida&Fecha=$fecha&Descripcion=$descripcion_buena&NumCuenta=$num_cuenta&Valor=$valor'><i class='fa-solid fa-pen-to-square text-warning mb-3 mt-2 '></i></a></td>\n";
                 echo "\t</tr>\n";
             }
 

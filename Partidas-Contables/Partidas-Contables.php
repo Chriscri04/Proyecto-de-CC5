@@ -19,7 +19,7 @@
         <nav class="navbar navbar-expand-lg navbar-dark bg-dark shadow fixed-top">
             <div class="container-fluid px-4">
                 <a class="navbar-brand fw-bold" href="#">
-                    <i class="fa-solid fa-vault me-2"></i>Contabilidad CC5
+                    <i class="fa-solid fa-vault me-2"></i>ContaGG 🤓
                 </a>
 
                 <ul class="navbar-nav ms-auto">

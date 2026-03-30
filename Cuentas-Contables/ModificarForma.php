@@ -17,7 +17,7 @@ $num_cuenta = $_GET["NumCuenta"] ?? '';
 
 echo '<div class="container mt-5 pt-5">';
 echo '  <div class="card shadow p-4">';
-echo '      <h4>Agregue su Cuenta Contable</h4>';
+echo '      <h4>Modifique su Cuenta Contable</h4>';
 echo '          <div class="mb-3">';
 echo '              <b>Numero de Cuenta: </b>';
 echo '              <input type="text" class="form-control" name="NumCuenta" readonly value="' . $num_cuenta . '">';
