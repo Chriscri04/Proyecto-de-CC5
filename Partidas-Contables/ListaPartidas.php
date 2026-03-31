@@ -12,7 +12,7 @@
         <h1 class="text-center my-4">Lista de Partidas Contables</h1><br>
 
           <div class="container mb-4">
-            <form method="GET" action="ListaPartidas.php">
+            <form method="POST" action="ListaPartidas.php">
                 <div class="row g-2">
                     <div class="col-md-4">
                         <input type="number" name="filtro_partida" class="form-control" placeholder="Numero de partida">
@@ -36,8 +36,8 @@
 
         <?php
 
-        $filtro_partida = $_GET["filtro_partida"] ?? '';
-        $filtro_fecha = $_GET["filtro_fecha"] ?? '';
+        $filtro_partida = $_POST["filtro_partida"] ?? '';
+        $filtro_fecha = $_POST["filtro_fecha"] ?? '';
 
         $filtraso = "";
         if ($filtro_partida !== '') {

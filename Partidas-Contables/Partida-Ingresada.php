@@ -28,6 +28,22 @@
                 throw new Exception("Todos los campos son obligatorios");
             }
 
+            $cuadreD = 0;
+            $cuadreH = 0;
+
+                for($i = 0; $i < count($num_cuenta); $i++){
+                    if($debe[$i] > 0){
+                        $cuadreD += $debe[$i];
+                    }
+                    elseif($haber[$i] > 0){
+                        $cuadreH += $haber[$i];
+                    }
+                }
+
+                if($cuadreD != $cuadreH){
+                    throw new Exception("La partida no cuadra. Total Debe: Q" . number_format($cuadreD, 2) . " Total Haber: Q" . number_format($cuadreH, 2));
+                }   
+
             $link = mysqli_connect("localhost", "root", "", "CONTABILIDAD");
 
             $query1 = "INSERT INTO PartidasContables (NumPartida,Fecha,Descripcion) VALUES ('$numero_partida', '$fecha_ingreso', '$descripcion')";

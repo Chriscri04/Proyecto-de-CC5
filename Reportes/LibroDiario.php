@@ -71,7 +71,7 @@
         <p class="text-secondary mb-4">ChepeYaNoTePresta 🤓</p>
 
         <div class="container mb-4">
-            <form method="GET" action="LibroDiario.php">
+            <form method="POST" action="LibroDiario.php">
                 <div class="row g-2 justify-content-center">
                     <div class="col-md-4">
                         <input type="number" name="filtro_partida" class="form-control" placeholder="Numero de partida">
@@ -93,8 +93,8 @@
             <div class="card-tabla rounded p-0">
         <?php
 
-        $filtro_partida = $_GET["filtro_partida"] ?? '';
-        $filtro_fecha = $_GET["filtro_fecha"] ?? '';
+        $filtro_partida = $_POST["filtro_partida"] ?? '';
+        $filtro_fecha = $_POST["filtro_fecha"] ?? '';
         $filtraso = "";
 
         if ($filtro_partida !== '') {
