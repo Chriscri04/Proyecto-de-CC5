@@ -1,0 +1,132 @@
+/* Estilos de la pagina de inicio de sesion. */
+
+body {
+    font-family: Arial, Helvetica, sans-serif;
+    background-color: #2c2c2c !important;
+    margin: 0;
+    padding: 20px;
+    color: white;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    min-height: 100vh;
+}
+
+h1 {
+    font-size: clamp(32px, 3.6vw, 48px);
+    line-height: 1.2;
+    font-weight: bold;
+    text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.5);
+}
+
+.nav-link {
+    transition: color 0.3s ease;
+}
+
+.nav-link:hover {
+    color: #0dcaf0 !important;
+    text-decoration: underline;
+}
+
+.card {
+    color: white;
+    background-color: #212529;
+    border: 1px solid #464b50;
+    border-top: 3px solid #0dcaf0;
+    border-radius: 20px;
+}
+
+.login-contenido {
+    max-width: 1100px;
+    margin-top: 90px;
+}
+
+.titulo-pequeno {
+    font-size: 12px;
+    letter-spacing: 2px;
+}
+
+.descripcion {
+    color: #bfc4c9;
+    line-height: 1.8;
+}
+
+.presentacion .descripcion {
+    max-width: 400px;
+}
+
+.presentacion i {
+    width: 22px;
+    font-size: 20px;
+}
+
+.icono-login {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 48px;
+    height: 48px;
+    border-radius: 14px;
+    background-color: rgba(13, 202, 240, 0.1);
+    color: #0dcaf0;
+    font-size: 20px;
+}
+
+h2 {
+    font-size: 25px;
+}
+
+label {
+    font-size: 14px;
+}
+
+.form-control {
+    background-color: #2c3034;
+    border-color: #626970;
+    color: white;
+    padding: 13px;
+    border-radius: 10px;
+}
+
+.form-control::placeholder {
+    color: #aeb4ba;
+}
+
+.form-control:focus {
+    background-color: #2c3034;
+    color: white;
+    border-color: #0dcaf0;
+    box-shadow: 0 0 0 0.2rem rgba(13, 202, 240, 0.25);
+}
+
+.btn-info {
+    padding: 13px;
+    font-size: 16px;
+    transition: background-color 0.3s ease, border-color 0.3s ease;
+}
+
+#mostrar-password {
+    color: #bec5cb;
+    border-color: #626970;
+    border-radius: 0 10px 10px 0;
+}
+
+.nota-login {
+    color: #b5b9bd;
+    font-size: 12px;
+}
+
+@media (max-width: 767px) {
+    .login-contenido {
+        max-width: 480px;
+    }
+
+    .presentacion {
+        text-align: center;
+    }
+
+    .navbar-brand {
+        font-size: 17px;
+    }
+}
