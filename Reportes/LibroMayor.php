@@ -1,5 +1,9 @@
+<?php
+require_once __DIR__ . '/../login/auth.php';
+?>
 <html>
     <head>
+    <link rel="icon" type="image/png" href="../Icono/favicon.png?v=1">
         <title>Libro Mayor</title>
         <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
         <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
@@ -70,14 +74,14 @@
 
         <div class="container mt-2">
             <?php
-            $link = mysqli_connect("localhost", "root", "", "CONTABILIDAD") or die("Error al conectar: " . mysqli_error($link));
+            $link = mysqli_connect("localhost", "root", "", "contabilidad") or die("Error al conectar: " . mysqli_error($link));
 
             $query = "SELECT cc.NumCuenta, cc.NombreCuenta, pc.NumPartida, pc.Fecha, pc.Descripcion, rc.DebeHaber, rc.Valor
-                      FROM CuentasContables cc, RegistrosContables rc, PartidasContables pc
-                      WHERE cc.NumCuenta = rc.NumCuenta AND rc.NumPartida = pc.NumPartida
+                      FROM cuentascontables cc, registroscontables rc, partidascontables pc
+                      WHERE cc.NumCuenta = rc.NumCuenta AND rc.NumPartida = pc.NumPartida AND cc.IdUsuario = rc.IdUsuario AND rc.IdUsuario = pc.IdUsuario AND cc.IdUsuario = ?
                       ORDER BY cc.NombreCuenta, pc.Fecha ASC";
 
-            $result = mysqli_query($link, $query) or die("Error en la consulta: " . mysqli_error($link));
+            $result = mysqli_execute_query($link, $query, [$id_usuario]) or die("Error en la consulta: " . mysqli_error($link));
 
             $cuenta_actual = "";
             $total_debe = 0;
@@ -163,7 +167,7 @@
         </div>
 
         <div class="text-center mt-4">
-            <a class="btn btn-secondary btn-lg rounded-pill px-4" href="../Reportes/reportes.html">Volver a Reportes</a>
+            <a class="btn btn-secondary btn-lg rounded-pill px-4" href="../Reportes/reportes.php">Volver a Reportes</a>
         </div>
     </body>
 </html>

@@ -1,5 +1,9 @@
+<?php
+require_once __DIR__ . '/../login/auth.php';
+?>
 <html>
     <head>
+    <link rel="icon" type="image/png" href="../Icono/favicon.png?v=1">
         <title>Modificar Partida</title>
         <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
         <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
@@ -7,19 +11,21 @@
     <body>
         <form action="ModificarPartida.php" method="post">
 <?php
-$fecha = $_GET["Fecha"] ?? '';
-$descripcion = $_GET["Descripcion"] ?? '';
-$num_partida = $_GET["NumPartida"] ?? '';
-
-$link = mysqli_connect("localhost", "root", "", "CONTABILIDAD") or die("Error al conectar a la base de datos: " . mysqli_error($link));
-
-$registros = "SELECT rc.NumCuenta, rc.DebeHaber, rc.Valor, cc.NombreCuenta
-              FROM RegistrosContables rc, CuentasContables cc
-              WHERE rc.NumCuenta = cc.NumCuenta AND rc.NumPartida = '$num_partida'";
-$result_registros = mysqli_query($link, $registros);
-
-$query_cuentas = "SELECT NumCuenta, NombreCuenta FROM CuentasContables ORDER BY NumCuenta";
-$result_cuentas = mysqli_query($link, $query_cuentas);
+$link = mysqli_connect("localhost", "root", "", "contabilidad");
+mysqli_set_charset($link, "utf8mb4");
+$num_partida = filter_var($_GET['NumPartida'] ?? null, FILTER_VALIDATE_INT);
+if ($num_partida === false || $num_partida === null) { exit('Número de partida inválido.'); }
+$result = mysqli_execute_query($link, 'SELECT Fecha, Descripcion FROM partidascontables WHERE IdUsuario = ? AND NumPartida = ?', [$id_usuario, $num_partida]);
+$partida = mysqli_fetch_assoc($result);
+if (!$partida) { exit('Partida no disponible para este usuario.'); }
+$fecha = htmlspecialchars($partida['Fecha'], ENT_QUOTES, 'UTF-8');
+$descripcion = htmlspecialchars($partida['Descripcion'], ENT_QUOTES, 'UTF-8');
+$registros = 'SELECT rc.NumCuenta, rc.DebeHaber, rc.Valor, cc.NombreCuenta
+    FROM registroscontables rc JOIN cuentascontables cc ON rc.NumCuenta = cc.NumCuenta AND rc.IdUsuario = cc.IdUsuario
+    WHERE rc.IdUsuario = ? AND rc.NumPartida = ?';
+$result_registros = mysqli_execute_query($link, $registros, [$id_usuario, $num_partida]);
+$query_cuentas = 'SELECT NumCuenta, NombreCuenta FROM cuentascontables WHERE IdUsuario = ? ORDER BY NumCuenta';
+$result_cuentas = mysqli_execute_query($link, $query_cuentas, [$id_usuario]);
 $cuentas = mysqli_fetch_all($result_cuentas, MYSQLI_ASSOC);
 
 echo '<div class="container mt-5 pt-5">';

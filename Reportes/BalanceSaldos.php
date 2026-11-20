@@ -1,5 +1,9 @@
+<?php
+require_once __DIR__ . '/../login/auth.php';
+?>
 <html>
     <head>
+    <link rel="icon" type="image/png" href="../Icono/favicon.png?v=1">
         <title>Balance de Saldos</title>
         <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
         <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
@@ -74,17 +78,17 @@
         <div class="container mt-2">
             <div class="card-tabla rounded p-0">
         <?php
-        $link = mysqli_connect("localhost", "root", "", "CONTABILIDAD") or die("Error al conectar: " . mysqli_error($link));
+        $link = mysqli_connect("localhost", "root", "", "contabilidad") or die("Error al conectar: " . mysqli_error($link));
 
         $query = "SELECT cc.NumCuenta, cc.NombreCuenta, cc.Tipo,
                   SUM(IF(rc.DebeHaber='D', rc.Valor, 0)) as Debe,
                   SUM(IF(rc.DebeHaber='H', rc.Valor, 0)) as Haber
-                  FROM CuentasContables cc, RegistrosContables rc
-                  WHERE cc.NumCuenta = rc.NumCuenta
+                  FROM cuentascontables cc, registroscontables rc
+                  WHERE cc.NumCuenta = rc.NumCuenta AND cc.IdUsuario = rc.IdUsuario AND cc.IdUsuario = ?
                   GROUP BY cc.NumCuenta, cc.NombreCuenta, cc.Tipo
                   ORDER BY cc.Tipo, cc.NombreCuenta";
 
-        $result = mysqli_query($link, $query) or die("Error en la consulta: " . mysqli_error($link));
+        $result = mysqli_execute_query($link, $query, [$id_usuario]) or die("Error en la consulta: " . mysqli_error($link));
 
         $tipo_actual = "";
         $total_debe = 0;
@@ -156,7 +160,7 @@
         </div>
 
         <div class="text-center mt-4">
-            <a class="btn btn-secondary btn-lg rounded-pill px-4" href="../Reportes/reportes.html">Volver a Reportes</a>
+            <a class="btn btn-secondary btn-lg rounded-pill px-4" href="../Reportes/reportes.php">Volver a Reportes</a>
         </div>
     </body>
 </html>

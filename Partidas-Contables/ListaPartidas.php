@@ -1,5 +1,9 @@
+<?php
+require_once __DIR__ . '/../login/auth.php';
+?>
 <html>
     <head>
+    <link rel="icon" type="image/png" href="../Icono/favicon.png?v=1">
         <title>Lista Partidas</title>
 
         <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
@@ -40,22 +44,25 @@
         $filtro_fecha = $_POST["filtro_fecha"] ?? '';
 
         $filtraso = "";
+        $parametros = [$id_usuario];
         if ($filtro_partida !== '') {
-            $filtraso = "AND rc.NumPartida = '$filtro_partida'";
+            $filtraso = "AND rc.NumPartida = ?";
+            $parametros[] = $filtro_partida;
         } elseif ($filtro_fecha !== '') {
-            $filtraso = "AND pc.Fecha = '$filtro_fecha'";
+            $filtraso = "AND pc.Fecha = ?";
+            $parametros[] = $filtro_fecha;
         }
 
  
 
-        $link = mysqli_connect("localhost", "root", "", "CONTABILIDAD") or die("Error al conectar a la base de datos: " . mysqli_error($link));
+        $link = mysqli_connect("localhost", "root", "", "contabilidad") or die("Error al conectar a la base de datos: " . mysqli_error($link));
 
         $query = "SELECT rc.NumPartida, rc.NumCuenta, rc.DebeHaber, rc.Valor, pc.Fecha, pc.Descripcion, cc.NombreCuenta
-        FROM RegistrosContables rc, PartidasContables pc, CuentasContables cc
-        WHERE rc.NumPartida = pc.NumPartida AND rc.NumCuenta = cc.NumCuenta $filtraso
+        FROM registroscontables rc, partidascontables pc, cuentascontables cc
+        WHERE rc.NumPartida = pc.NumPartida AND rc.NumCuenta = cc.NumCuenta AND rc.IdUsuario = pc.IdUsuario AND rc.IdUsuario = cc.IdUsuario AND rc.IdUsuario = ? $filtraso
         ORDER BY rc.NumPartida";
 
-        $result = mysqli_query($link,$query) or die("Error en la consulta: " . mysqli_error($link));
+        $result = mysqli_execute_query($link, $query, $parametros) or die("Error en la consulta: " . mysqli_error($link));
 
         $numero_partida="";
         $nombre_cuenta="";

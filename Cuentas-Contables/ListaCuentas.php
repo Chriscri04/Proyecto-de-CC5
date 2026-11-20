@@ -1,5 +1,9 @@
+<?php
+require_once __DIR__ . '/../login/auth.php';
+?>
 <html>
     <head>
+    <link rel="icon" type="image/png" href="../Icono/favicon.png?v=1">
         <title>Lista de Cuentas Contables</title>
 
         <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
@@ -16,11 +20,11 @@
             <div class="card-body p-0">
 <?php
 
-$link = mysqli_connect("localhost", "root", "", "CONTABILIDAD") or die("Error al conectar a la base de datos: " . mysqli_error($link));
+$link = mysqli_connect("localhost", "root", "", "contabilidad") or die("Error al conectar a la base de datos: " . mysqli_error($link));
 
-$query = "SELECT * FROM CuentasContables order by NumCuenta";
+$query = "SELECT * FROM cuentascontables WHERE IdUsuario = ? order by NumCuenta";
 
-$result = mysqli_query($link,$query) or die("Error en la consulta: " . mysqli_error($link));
+$result = mysqli_execute_query($link, $query, [$id_usuario]) or die("Error en la consulta: " . mysqli_error($link));
 
 $numero_cuenta="";
 $nombre_cuenta="";
@@ -72,7 +76,7 @@ mysqli_close($link);
             </div>
         </div>
         <center>
-            <br><a class="btn btn-outline-primary btn-lg px-3 py-3 rounded-pill shadow-sm"href="../Cuentas-Contables/Cuentas-Contables.html">Volver al menú principal</a>
+            <br><a class="btn btn-outline-primary btn-lg px-3 py-3 rounded-pill shadow-sm"href="../Cuentas-Contables/Cuentas-Contables.php">Volver al menú principal</a>
         </center>
     </body>
 </html>

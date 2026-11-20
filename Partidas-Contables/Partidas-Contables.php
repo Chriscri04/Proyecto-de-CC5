@@ -1,6 +1,10 @@
+<?php
+require_once __DIR__ . '/../login/auth.php';
+?>
 <!DOCTYPE html>
 <html lang="en">
 <head>
+    <link rel="icon" type="image/png" href="../Icono/favicon.png?v=1">
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Partidas Contables</title>
@@ -24,7 +28,7 @@
 
                 <ul class="navbar-nav ms-auto">
                     <li class="nav-item">
-                        <a class="nav-link" href="../main/index.html">Inicio</a>
+                        <a class="nav-link" href="../main/index.php">Inicio</a>
                     </li>
                     <li class="nav-item">
                         <a class="nav-link" href="../main/creditos.html">Creditos del Proyecto</a>
@@ -77,9 +81,9 @@
                                 <tr>
                                     <?php
 
-                                        $link = mysqli_connect("localhost", "root", "", "CONTABILIDAD") or die("Error al conectar");
-                                        $query = "SELECT NumCuenta, NombreCuenta FROM CuentasContables ORDER BY NumCuenta";
-                                        $result = mysqli_query($link, $query);
+                                        $link = mysqli_connect("localhost", "root", "", "contabilidad") or die("Error al conectar");
+                                        $query = "SELECT NumCuenta, NombreCuenta FROM cuentascontables WHERE IdUsuario = ? ORDER BY NumCuenta";
+                                        $result = mysqli_execute_query($link, $query, [$id_usuario]);
 
                                         echo '<td>';
                                         echo '<select name="num_cuenta[]" class="form-select">';

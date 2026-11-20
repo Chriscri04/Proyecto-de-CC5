@@ -1,5 +1,9 @@
+<?php
+require_once __DIR__ . '/../login/auth.php';
+?>
 <html>
     <head>
+    <link rel="icon" type="image/png" href="../Icono/favicon.png?v=1">
         <title>
             Cuenta Ingresada
         </title>
@@ -16,42 +20,26 @@
 
 
 <?php
-
-try{
-    
-// Obtener los datos del formulario y si no se han enviado, asignar un valor vacío
-$numero_cuenta = $_POST['numero_cuenta'] ?? '';
-$nombre_cuenta = $_POST['nombre_cuenta'] ?? '';
-$tipo_cuenta = $_POST['tipo_cuenta'] ?? '';
-
-mysqli_report(MYSQLI_REPORT_ERROR | MYSQLI_REPORT_STRICT);
-
-if(empty($numero_cuenta) || empty($nombre_cuenta) || empty($tipo_cuenta)){
-    throw new Exception("Todos los campos son obligatorios");
+try {
+$numero_cuenta = filter_var($_POST['numero_cuenta'] ?? $_POST['NumCuenta'] ?? null, FILTER_VALIDATE_INT);
+$nombre_cuenta = is_string($_POST['nombre_cuenta'] ?? null) ? trim($_POST['nombre_cuenta']) : '';
+$tipo_cuenta = is_string($_POST['tipo_cuenta'] ?? null) ? $_POST['tipo_cuenta'] : '';
+if ($numero_cuenta === false || $numero_cuenta === null || $nombre_cuenta === '' || mb_strlen($nombre_cuenta) > 50 || !in_array($tipo_cuenta, ['A','P','C','I','G'], true)) {
+    throw new Exception('Ingrese un número de cuenta, nombre y tipo válidos.');
 }
-
-$link = mysqli_connect("localhost", "root", "", "CONTABILIDAD");
-
-
-$query = "INSERT INTO CuentasContables (NumCuenta,NombreCuenta,Tipo) VALUES ('$numero_cuenta', '$nombre_cuenta', '$tipo_cuenta')";
-
-$result = mysqli_query($link,$query);
-
-echo '<h2 class="text-center mt-4">La cuenta ha sido ingresada exitosamente ✅</h2>';
-
+$link = mysqli_connect("localhost", "root", "", "contabilidad");
+mysqli_set_charset($link, "utf8mb4");
+$query = 'INSERT INTO cuentascontables (IdUsuario, NumCuenta, NombreCuenta, Tipo) VALUES (?, ?, ?, ?)';
+mysqli_execute_query($link, $query, [$id_usuario, $numero_cuenta, $nombre_cuenta, $tipo_cuenta]);
+echo '<h2 class="text-center mt-4">Cuenta guardada correctamente ✅</h2>';
 mysqli_close($link);
-    
+} catch (Exception $e) {
+echo '<h2 class="text-center mt-4">' . htmlspecialchars($e->getMessage(), ENT_QUOTES, 'UTF-8') . '</h2>';
 }
-catch(Exception $e){
-    echo '<h2 class="text-center mt-4">Error: ' . $e->getMessage() . ' ❌</h2>';
-    echo '<h2 class="text-center mt-4">Ha ocurrido un error al ingresar la cuenta ❌</h2>';
-}
-
-
 ?>
 
     <center>
-        <br><a  class="btn btn-primary btn-lg px-3 py-3 rounded-pill shadow-sm"href="../Cuentas-Contables/Cuentas-Contables.html">Volver al menú principal</a>
+        <br><a  class="btn btn-primary btn-lg px-3 py-3 rounded-pill shadow-sm"href="../Cuentas-Contables/Cuentas-Contables.php">Volver al menú principal</a>
     </center>
     </body>
 </html>

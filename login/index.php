@@ -52,7 +52,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
                 $_SESSION['Usuario'] = $cuenta['Usuario'];
                 $_SESSION['Nombre'] = $cuenta['Nombre'];
                 $_SESSION['token'] = bin2hex(random_bytes(32));
-                header('Location: ../main/index.html', true, 303);
+                header('Location: ../main/index.php', true, 303);
                 exit;
             }
 
@@ -67,6 +67,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
 <!DOCTYPE html>
 <html lang="es">
 <head>
+    <link rel="icon" type="image/png" href="../Icono/favicon.png?v=1">
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Iniciar Sesión</title>
@@ -110,6 +111,10 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
                     <p class="descripcion mb-4">Ingresa tus datos para continuar.</p>
 
                     <?php
+                    if (!empty($_SESSION['registro_completo'])) {
+                        echo '<div class="alert alert-success" role="status">Cuenta creada correctamente. Ya puede iniciar sesión.</div>';
+                        unset($_SESSION['registro_completo']);
+                    }
                     if (isset($_GET['salida']) && $_GET['salida'] === '1') {
                         echo '<div class="alert alert-success" role="status">Sesión cerrada correctamente.</div>';
                     }
@@ -135,6 +140,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
                         </div>
                         <button type="submit" class="btn btn-info btn-lg w-100 rounded-pill shadow-sm fw-bold">Iniciar sesión <i class="fa-solid fa-arrow-right ms-2" aria-hidden="true"></i></button>
                     </form>
+                    <p class="text-center mt-4 mb-0">¿No tienes cuenta? <a class="text-info" href="registro.php">Crea una cuenta</a></p>
                     <p class="nota-login text-center mt-4 mb-0"><i class="fa-solid fa-shield-halved me-1" aria-hidden="true"></i> Acceso para usuarios registrados</p>
                 </div>
             </div>

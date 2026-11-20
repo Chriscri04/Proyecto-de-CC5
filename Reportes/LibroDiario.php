@@ -1,5 +1,9 @@
+<?php
+require_once __DIR__ . '/../login/auth.php';
+?>
 <html>
     <head>
+    <link rel="icon" type="image/png" href="../Icono/favicon.png?v=1">
         <title>Libro Diario</title>
 
         <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
@@ -96,21 +100,24 @@
         $filtro_partida = $_POST["filtro_partida"] ?? '';
         $filtro_fecha = $_POST["filtro_fecha"] ?? '';
         $filtraso = "";
+        $parametros = [$id_usuario];
 
         if ($filtro_partida !== '') {
-            $filtraso = "AND pc.NumPartida = '$filtro_partida'";
+            $filtraso = "AND pc.NumPartida = ?";
+            $parametros[] = $filtro_partida;
         } elseif ($filtro_fecha !== '') {
-            $filtraso = "AND pc.Fecha = '$filtro_fecha'";
+            $filtraso = "AND pc.Fecha = ?";
+            $parametros[] = $filtro_fecha;
         }
 
-        $link = mysqli_connect("localhost", "root", "", "CONTABILIDAD") or die("Error al conectar");
+        $link = mysqli_connect("localhost", "root", "", "contabilidad") or die("Error al conectar");
 
         $query = "SELECT pc.NumPartida, pc.Fecha, pc.Descripcion, rc.NumCuenta, rc.DebeHaber, rc.Valor, cc.NombreCuenta
-        FROM PartidasContables pc, RegistrosContables rc, CuentasContables cc
-        WHERE pc.NumPartida = rc.NumPartida AND rc.NumCuenta = cc.NumCuenta $filtraso
+        FROM partidascontables pc, registroscontables rc, cuentascontables cc
+        WHERE pc.NumPartida = rc.NumPartida AND rc.NumCuenta = cc.NumCuenta AND rc.IdUsuario = pc.IdUsuario AND rc.IdUsuario = cc.IdUsuario AND rc.IdUsuario = ? $filtraso
         ORDER BY pc.NumPartida";
 
-        $result = mysqli_query($link, $query) or die("Error en la consulta: " . mysqli_error($link));
+        $result = mysqli_execute_query($link, $query, $parametros) or die("Error en la consulta: " . mysqli_error($link));
 
         $numero_partida = "";
         $fecha = "";
@@ -187,7 +194,7 @@
         </div>
 
         <div class="text-center mt-4">
-            <a class="btn btn-secondary btn-lg px-4 rounded-pill" href="../Reportes/reportes.html">Volver a Reportes</a>
+            <a class="btn btn-secondary btn-lg px-4 rounded-pill" href="../Reportes/reportes.php">Volver a Reportes</a>
         </div>
     </body>
 </html>

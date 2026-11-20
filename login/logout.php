@@ -5,7 +5,7 @@ if ($_SERVER['REQUEST_METHOD'] !== 'POST') {
     exit;
 }
 
-// El menú es HTML: validar el origen del formulario sin insertar PHP en él.
+// Verificar que el cierre se solicita desde el propio sitio.
 $protocolo = !empty($_SERVER['HTTPS']) && $_SERVER['HTTPS'] !== 'off' ? 'https' : 'http';
 $origen = $protocolo . '://' . $_SERVER['HTTP_HOST'];
 if (($_SERVER['HTTP_SEC_FETCH_SITE'] ?? '') === 'cross-site'
@@ -18,6 +18,12 @@ ini_set('session.use_strict_mode', '1');
 session_name('contabilidad_login');
 session_start();
 header('Cache-Control: no-store');
+
+$token = is_string($_POST['token'] ?? null) ? $_POST['token'] : '';
+if (empty($_SESSION['token']) || !hash_equals($_SESSION['token'], $token)) {
+    http_response_code(403);
+    exit('Solicitud no válida. Cierre sesión desde el menú principal.');
+}
 
 // Eliminar los datos y la cookie de la sesión del login.
 $_SESSION = [];
