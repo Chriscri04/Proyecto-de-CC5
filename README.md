@@ -2,156 +2,159 @@
 
 # 🏦 ChepeYaNoTePresta 🤓
 
-### Tus cuentas, en orden. Tu contabilidad, en un solo lugar.
+### Tus cuentas en orden y tu contabilidad en un solo lugar
 
-Proyecto académico de contabilidad desarrollado con **PHP y MySQL**.
-Cuentas contables, partidas y reportes desde una aplicación web.
+Aplicación web académica de contabilidad desarrollada con **PHP y MySQL**.
 
-![PHP](https://img.shields.io/badge/PHP-777BB4?style=for-the-badge&logo=php&logoColor=white)
-![MySQL](https://img.shields.io/badge/MySQL-4479A1?style=for-the-badge&logo=mysql&logoColor=white)
-![HTML5](https://img.shields.io/badge/HTML5-E34F26?style=for-the-badge&logo=html5&logoColor=white)
-![CSS3](https://img.shields.io/badge/CSS3-1572B6?style=for-the-badge&logo=css3&logoColor=white)
-![JavaScript](https://img.shields.io/badge/JavaScript-F7DF1E?style=for-the-badge&logo=javascript&logoColor=black)
-![Bootstrap](https://img.shields.io/badge/Bootstrap-7952B3?style=for-the-badge&logo=bootstrap&logoColor=white)
+[![PHP](https://img.shields.io/badge/PHP-777BB4?style=for-the-badge&logo=php&logoColor=white)](https://www.php.net/)
+[![MySQL](https://img.shields.io/badge/MySQL-4479A1?style=for-the-badge&logo=mysql&logoColor=white)](https://www.mysql.com/)
+[![Bootstrap](https://img.shields.io/badge/Bootstrap-7952B3?style=for-the-badge&logo=bootstrap&logoColor=white)](https://getbootstrap.com/)
+[![InfinityFree](https://img.shields.io/badge/Deploy-InfinityFree-00A6C7?style=for-the-badge)](https://www.infinityfree.com/)
 
-[Funciones](#-qué-puedes-hacer) · [Instalación](#-cómo-ejecutarlo-en-local) · [Estructura](#-estructura-del-proyecto) · [Autor](#-autor)
+[Abrir aplicación](https://chepeyanotepresta.infy.click/) · [Funciones](#-funciones) · [Ejecución local](#-ejecución-local) · [Despliegue](#-despliegue-en-infinityfree) · [Contribuciones](#-contribuciones)
 
 </div>
 
----
+## 📘 Sobre el proyecto
 
-## 💻 Sobre el proyecto
+**ChepeYaNoTePresta** permite registrar operaciones contables desde un navegador. El proyecto integra una aplicación PHP, sesiones de usuario y una base de datos MySQL para administrar cuentas, partidas y reportes.
 
-**ChepeYaNoTePresta** nació como un proyecto de CC5 para poner en práctica el desarrollo web con **Apache, PHP y MySQL**, aplicándolo al registro de operaciones contables.
+Cada usuario trabaja con información independiente. Las cuentas, partidas y movimientos se relacionan con el identificador guardado en la sesión, por lo que dos usuarios pueden utilizar los mismos números contables sin mezclar sus datos.
 
-La aplicación está organizada por módulos, con páginas HTML, formularios que envían datos a PHP y consultas a una base de datos MySQL. La interfaz utiliza Bootstrap, Font Awesome y estilos propios.
+## ✨ Funciones
 
-## ✨ ¿Qué puedes hacer?
-
-| Módulo | Funciones |
+| Módulo | Funciones principales |
 | --- | --- |
-| 🔐 **Login** | Ingresar con un usuario registrado, mostrar u ocultar la contraseña y cerrar sesión desde el menú principal. |
-| 🧮 **Cuentas contables** | Agregar, listar, modificar y eliminar cuentas. Clasificarlas como activo, pasivo, capital, ingresos o gastos. |
-| 📝 **Partidas contables** | Registrar partidas con fecha y descripción, agregar sus movimientos y comprobar el cuadre del debe y el haber al ingresarlas. |
-| 📊 **Reportes** | Consultar el libro diario, el libro mayor y el balance de saldos. |
+| 🔐 **Usuarios** | Crear una cuenta, iniciar sesión, proteger las páginas privadas y cerrar sesión. |
+| 🧮 **Cuentas contables** | Agregar, listar, modificar y eliminar cuentas de activo, pasivo, capital, ingreso o gasto. |
+| 📝 **Partidas contables** | Registrar partidas con fecha, descripción y movimientos de debe y haber. Validar cuentas, montos y cuadre antes de guardar. |
+| 📊 **Reportes** | Consultar el libro diario, libro mayor y balance de saldos del usuario conectado. |
 
-> **Estado actual:** funciona en un entorno local con WampServer. El login valida las credenciales y crea una sesión; los módulos existentes todavía no exigen esa sesión para acceder directamente a sus páginas. El despliegue en la nube está pendiente.
+## ☁️ Arquitectura del despliegue
 
----
+La aplicación está publicada mediante el hosting web administrado de **InfinityFree**. El proveedor ejecuta Apache y PHP, ofrece el subdominio público y proporciona el servicio MySQL. El equipo administra el código, la estructura de la base de datos y las credenciales de conexión.
+
+```text
+Navegador
+    │ HTTPS
+    ▼
+Subdominio de InfinityFree
+    │
+    ▼
+Apache y PHP ── MySQLi ── Base de datos MySQL
+```
+
+Este despliegue tiene características cercanas a PaaS porque no requiere administrar una máquina virtual ni instalar el sistema operativo. InfinityFree se presenta principalmente como hosting compartido y el proyecto no utiliza Amazon EC2.
 
 ## 🛠️ Tecnologías
 
-- **PHP + MySQLi:** procesamiento de formularios y acceso a los datos.
-- **MySQL:** almacenamiento de cuentas, partidas, movimientos y usuarios.
-- **HTML, CSS y JavaScript:** estructura, estilos e interacción.
-- **Bootstrap 5.3 y Font Awesome 6.4:** componentes visuales e iconos.
-- **WampServer:** entorno local con Apache, PHP y MySQL.
-- **phpMyAdmin:** administración e importación de la base de datos.
+- **PHP 8.2 o superior y MySQLi** para procesar formularios y acceder a los datos.
+- **MySQL** para almacenar usuarios, cuentas, partidas y movimientos.
+- **HTML, CSS y JavaScript** para la estructura y la interacción.
+- **Bootstrap 5.3 y Font Awesome 6.4** para componentes visuales e iconos.
+- **WampServer y phpMyAdmin** para el entorno y la base de datos local.
+- **InfinityFree** para el hosting público, el subdominio y la base de datos remota.
 
-## 🚀 Cómo ejecutarlo en local
+## 🚀 Ejecución local
 
-### 1. Preparar el entorno
+### 1 Preparar WampServer
 
-Inicia **WampServer** y comprueba que Apache y MySQL estén funcionando. El proyecto se ha probado con PHP 8.3 y necesita la extensión `mysqli` habilitada.
+Inicia Apache y MySQL desde WampServer. El proyecto local se ha utilizado con PHP 8.3 y requiere la extensión `mysqli`.
 
-### 2. Descargar el proyecto
+### 2 Descargar el proyecto
 
-Clona el repositorio dentro de la carpeta `www` de Wamp:
-
-```bash
+```powershell
 cd C:\wamp64\www
 git clone https://github.com/Chriscri04/Proyecto-de-CC5.git
 ```
 
-También puedes descargarlo como ZIP y extraerlo en:
+También puedes descargar el repositorio como ZIP y extraerlo en:
 
 ```text
 C:\wamp64\www\Proyecto-de-CC5
 ```
 
-### 3. Preparar la base de datos
+### 3 Preparar la base de datos
 
-Abre **phpMyAdmin** desde el menú de WampServer y crea o importa la base de datos del proyecto.
+Crea la base `contabilidad` en phpMyAdmin e importa un respaldo compatible o crea las tablas con la estructura del proyecto.
 
-**El repositorio no incluye un respaldo `.sql`.** Para una instalación nueva necesitas exportar la base de una instalación existente e importarla desde phpMyAdmin, o crear sus tablas con la definición del proyecto.
-
-Las tablas utilizadas son:
-
-| Tabla | Datos principales |
+| Tabla | Campos principales |
 | --- | --- |
-| `CuentasContables` | Número, nombre y tipo de cuenta. |
-| `PartidasContables` | Número de partida, fecha y descripción. |
-| `RegistrosContables` | Partida, cuenta, debe/haber y valor del movimiento. |
-| `usuarios` | `IdUsuario`, `Usuario`, `Nombre` y `PasswordHash`. |
+| `usuarios` | `IdUsuario`, `Usuario`, `Nombre`, `Correo` y `PasswordHash`. |
+| `cuentascontables` | `IdUsuario`, `NumCuenta`, `NombreCuenta` y `Tipo`. |
+| `partidascontables` | `IdUsuario`, `NumPartida`, `Fecha` y `Descripcion`. |
+| `registroscontables` | `IdUsuario`, `NumPartida`, `NumCuenta`, `DebeHaber` y `Valor`. |
 
-Las conexiones actuales están configuradas para Wamp:
+Las tablas contables utilizan claves compuestas con `IdUsuario` para permitir que cada usuario mantenga su propia numeración.
+
+La configuración local utilizada por los archivos PHP es:
 
 | Parámetro | Valor local |
 | --- | --- |
 | Servidor | `localhost` |
 | Usuario de MySQL | `root` |
-| Contraseña de MySQL | Vacía |
-| Base de datos | `CONTABILIDAD` en los módulos contables; `contabilidad` en el login |
+| Contraseña | Vacía |
+| Base de datos | `contabilidad` |
 
-Si tu configuración es distinta, ajusta los valores de `mysqli_connect()` en los archivos PHP correspondientes. Antes de migrar a Linux, unifica las mayúsculas y minúsculas de la base y las tablas con las utilizadas en las consultas.
+### 4 Abrir la aplicación
 
-Para ingresar, debe existir un usuario en la tabla `usuarios`. Su contraseña se guarda como un **hash generado con `password_hash()`**, y el login la comprueba con `password_verify()`. No se incluyen credenciales personales en este repositorio.
+[http://localhost/Proyecto-de-CC5/](http://localhost/Proyecto-de-CC5/)
 
-### 4. Abrir la aplicación
+La raíz redirige al inicio de sesión. Puedes crear un usuario desde el formulario de registro; la contraseña se almacena mediante `password_hash()` y se comprueba con `password_verify()`.
 
-🔐 **Inicio de sesión:**
+## 🌐 Despliegue en InfinityFree
 
-[http://localhost/Proyecto-de-CC5/login/](http://localhost/Proyecto-de-CC5/login/)
+El despliegue actual se realiza manualmente:
 
-🏠 **Menú principal:**
+1. Los archivos del proyecto se cargan en `htdocs` desde el administrador de archivos de InfinityFree.
+2. La base local se exporta desde phpMyAdmin y se importa en la base MySQL remota.
+3. Las llamadas a `mysqli_connect()` se configuran con el host, usuario, contraseña y nombre de la base proporcionados por InfinityFree.
+4. La aplicación se verifica desde el subdominio público.
 
-[http://localhost/Proyecto-de-CC5/main/index.html](http://localhost/Proyecto-de-CC5/main/index.html)
-
-Los estilos de Bootstrap y los iconos de Font Awesome se cargan desde una CDN, por lo que requieren conexión a Internet.
-
----
+No guardes la contraseña de MySQL del hosting en Git. Mantén una copia local con la configuración de WampServer y prepara por separado los archivos que se publicarán.
 
 ## 📂 Estructura del proyecto
 
 ```text
 Proyecto-de-CC5/
 ├── login/
-│   ├── index.php                 # Formulario y validación de acceso
-│   ├── logout.php                # Cierre de sesión
-│   ├── login.css                 # Estilos del login
-│   └── login.js                  # Mostrar u ocultar contraseña
+│   ├── auth.php
+│   ├── index.php
+│   ├── registro.php
+│   ├── logout.php
+│   ├── login.css
+│   └── login.js
 ├── main/
-│   ├── index.html                # Menú principal
-│   ├── creditos.html             # Créditos del proyecto
-│   └── main.css                  # Estilos del inicio
-├── Cuentas-Contables/             # Formularios y operaciones sobre cuentas
-├── Partidas-Contables/            # Partidas y movimientos contables
+│   ├── index.php
+│   ├── creditos.html
+│   └── main.css
+├── Cuentas-Contables/
+├── Partidas-Contables/
+│   └── validarMovimientos.php
 ├── Reportes/
-│   ├── reportes.html             # Menú de reportes
-│   ├── LibroDiario.php
-│   ├── LibroMayor.php
-│   ├── BalanceSaldos.php
-│   └── reportes.css
+├── Icono/
+├── Documentacion/
 ├── LICENSE
 └── README.md
 ```
 
-## 🎯 Próximos pasos
+Los archivos HTML de los menús anteriores se conservan como redirecciones de compatibilidad hacia sus versiones PHP protegidas.
 
-- [ ] Exigir una sesión activa para acceder a todos los módulos.
-- [ ] Revisar las consultas y validaciones de los formularios existentes antes de publicar.
-- [ ] Preparar la configuración para un servidor remoto.
-- [ ] Desplegar la aplicación y la base de datos para compartir un enlace público.
+## 🤝 Contribuciones
 
----
+Las correcciones y mejoras son bienvenidas. Para proponer un cambio:
+
+1. Revisa los [issues existentes](https://github.com/Chriscri04/Proyecto-de-CC5/issues) o crea uno nuevo.
+2. Haz un fork del [repositorio](https://github.com/Chriscri04/Proyecto-de-CC5).
+3. Crea una rama descriptiva y realiza los cambios.
+4. Prueba el proyecto localmente.
+5. Abre un pull request indicando qué cambió y cómo lo verificaste.
 
 ## 👨‍💻 Autor
 
 **Christian Alejandro Vásquez Paz — Chispaz**
 
-[![GitHub](https://img.shields.io/badge/GitHub-Chriscri04-181717?style=for-the-badge&logo=github&logoColor=white)](https://github.com/Chriscri04)
-
-Proyecto de aprendizaje para seguir desarrollando habilidades en programación web y bases de datos. 🚀
+[GitHub](https://github.com/Chriscri04) · [Repositorio del proyecto](https://github.com/Chriscri04/Proyecto-de-CC5)
 
 ## 📄 Licencia
 
